@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Entrepedia</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f9f9f9;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ─── SIDEBAR ─────────────────────────────────────────────── */
+    .sidebar {
+      width: 170px;
+      min-width: 170px;
+      background: #111;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 18px 14px 16px;
+    }
+
+    .logo-box {
+      width: 28px;
+      height: 28px;
+      background: #fff;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
+
+    .nav-section-label {
+      font-size: 9px;
+      font-weight: 600;
+      color: #666;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 14px 14px 5px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      color: #ccc;
+      cursor: pointer;
+      border-radius: 6px;
+      margin: 1px 6px;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-item:hover {
+      background: #1e1e1e;
+      color: #fff;
+    }
+
+    .nav-item.active {
+      background: #2a2a2a;
+      color: #fff;
+      border-radius: 6px;
+    }
+
+    .nav-item svg {
+      flex-shrink: 0;
+    }
+
+    .sidebar-spacer {
+      flex: 1;
+    }
+
+    /* ─── MAIN COLUMN ─────────────────────────────────────────── */
+    .main-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: 100vh;
+    }
+
+    /* ─── TOP BAR ─────────────────────────────────────────────── */
+    .topbar {
+      height: 48px;
+      min-height: 48px;
+      background: #d42020;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+
+    .topbar-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 60%;
+    }
+
+    .topbar-search {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 6px;
+      color: #fff;
+      font-size: 13px;
+      padding: 6px 12px;
+      width: 200px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .topbar-search::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* ─── CONTENT ─────────────────────────────────────────────── */
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 40px 48px;
+      background: #f9f9f9;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 38px;
+      font-weight: 800;
+      color: #111;
+    }
+
+    .hero p {
+      font-size: 14px;
+      color: #666;
+      margin-top: 8px;
+    }
+
+    .hero-search {
+      display: block;
+      margin: 20px auto 0;
+      width: 360px;
+      padding: 11px 16px;
+      border: 1px solid #ddd;
+      border-radius: 24px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      color: #333;
+    }
+
+    .hero-search::placeholder {
+      color: #aaa;
+    }
+
+    .popular-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin-top: 14px;
+    }
+
+    .popular-label {
+      font-size: 13px;
+      color: #888;
+      margin-right: 8px;
+    }
+
+    .pill {
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 13px;
+      background: #fff;
+      color: #555;
+      margin-left: 6px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* Table */
+    .table-section {
+      margin-top: 40px;
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid #eee;
+      overflow: hidden;
+    }
+
+    .table-wrap {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table-wrap thead tr {
+      border-bottom: 1px solid #eee;
+    }
+
+    .table-wrap thead th {
+      padding: 14px 20px;
+      font-size: 13px;
+      color: #888;
+      font-weight: 500;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .table-wrap tbody tr {
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .table-wrap tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .table-wrap tbody td {
+      padding: 14px 20px;
+      vertical-align: middle;
+    }
+
+    .td-name {
+      font-size: 13px;
+      color: #222;
+      max-width: 220px;
+    }
+
+    .td-instructor {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #ddd;
+      flex-shrink: 0;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 100px;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 6px;
+      background: #eee;
+      border-radius: 3px;
+      overflow: hidden;
+      min-width: 60px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #d42020;
+      border-radius: 3px;
+    }
+
+    .progress-pct {
+      font-size: 12px;
+      color: #555;
+      white-space: nowrap;
+    }
+
+    .chip-level {
+      background: #f0f0f0;
+      border-radius: 4px;
+      padding: 3px 10px;
+      font-size: 12px;
+      color: #444;
+      white-space: nowrap;
+    }
+
+    .td-date {
+      font-size: 13px;
+      color: #555;
+      white-space: nowrap;
+    }
+
+    .action-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #999;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+    }
+
+    .action-btn:hover {
+      color: #555;
+    }
+
+    /* ─── SIGN IN BUTTON ───────────────────────────────────────── */
+    .btn-signin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin: 12px 10px 16px;
+      padding: 10px 14px;
+      background: #22c55e;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+
+    .btn-signin:hover {
+      background: #16a34a;
+    }
+
+    /* ─── PRODUCT CARDS ────────────────────────────────────────── */
+    .section-heading {
+      font-size: 17px;
+      font-weight: 700;
+      color: #111;
+      margin: 36px auto 16px auto;
+      max-width: 1000px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .pcard {
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .pcard-cover {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pcard-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: 18px;
+      height: 18px;
+      background: #d42020;
+      border-radius: 50%;
+      font-size: 9px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .pcard-actions {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      display: flex;
+      gap: 4px;
+      z-index: 2;
+    }
+
+    .pcard-icon-btn {
+      width: 22px;
+      height: 22px;
+      background: rgba(255, 255, 255, 0.85);
+      border: none;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #555;
+      padding: 0;
+    }
+
+    .pcard-icon-btn:hover {
+      background: #fff;
+    }
+
+    .cover-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .cover-title {
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.2;
+      letter-spacing: 0.3px;
+    }
+
+    .pcard-body {
+      padding: 10px 12px;
+    }
+
+    .pcard-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: #111;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .pcard-footer {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-open {
+      flex: 1;
+      padding: 6px 0;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      color: #222;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+
+    .btn-open:hover {
+      background: #f5f5f5;
+    }
+
+    .btn-dl {
+      width: 30px;
+      height: 30px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #555;
+      flex-shrink: 0;
+    }
+
+    .btn-dl:hover {
+      background: #f5f5f5;
+    }
+
+    /* Load More */
+    .load-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 32px 0 16px;
+    }
+
+    .btn-load-more {
+      padding: 10px 28px;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      color: #444;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .btn-load-more:hover {
+      background: #f5f5f5;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══════════════════ SIDEBAR ══════════════════ -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-box">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <rect x="1" y="1" width="6" height="6" rx="1" fill="#111" />
+          <rect x="9" y="1" width="6" height="6" rx="1" fill="#111" />
+          <rect x="1" y="9" width="6" height="6" rx="1" fill="#111" />
+          <rect x="9" y="9" width="6" height="6" rx="1" fill="#111" />
+        </svg>
+      </div>
+      <span class="logo-text">ENTREPEDIA</span>
+    </div>
+
+    <div class="nav-section-label">Master Library</div>
+
+    <a href="dashboard.html" class="nav-item active">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+        <polyline points="9 22 9 12 15 12 15 22" />
+      </svg>
+      Home
+    </a>
+    <a href="#" class="nav-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+      </svg>
+      Preview Samples
+    </a>
+    <a href="#" class="nav-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+        <line x1="16" y1="2" x2="16" y2="6" />
+        <line x1="8" y1="2" x2="8" y2="6" />
+        <line x1="3" y1="10" x2="21" y2="10" />
+      </svg>
+      New Additions
+    </a>
+    <a href="#" class="nav-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="2" x2="12" y2="6" />
+        <path d="M12 18a6 6 0 100-12 6 6 0 000 12z" />
+        <line x1="12" y1="22" x2="12" y2="18" />
+      </svg>
+      Request Product
+    </a>
+
+    <div class="nav-section-label">Your Toolkit</div>
+
+    <a href="#" class="nav-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 016.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" />
+      </svg>
+      Master Library Guide
+    </a>
+    <a href="#" class="nav-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+        <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16" />
+      </svg>
+      Business Master Plan
+    </a>
+    <a href="#" class="nav-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+        <circle cx="12" cy="12" r="3" />
+      </svg>
+      Visuals Guide
+    </a>
+    <a href="#" class="nav-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7" />
+        <rect x="14" y="3" width="7" height="7" />
+        <rect x="14" y="14" width="7" height="7" />
+        <rect x="3" y="14" width="7" height="7" />
+      </svg>
+      Platforms Guide
+    </a>
+    <a href="#" class="nav-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+        <circle cx="8.5" cy="8.5" r="1.5" />
+        <polyline points="21 15 16 10 5 21" />
+      </svg>
+      Product Visuals
+    </a>
+    <a href="#" class="nav-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+      </svg>
+      Notion Feedback Hub
+    </a>
+
+    <div class="nav-section-label">Tools</div>
+
+    <a href="#" class="nav-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="2" width="16" height="20" rx="2" />
+        <line x1="8" y1="10" x2="16" y2="10" />
+        <line x1="8" y1="14" x2="16" y2="14" />
+        <line x1="8" y1="18" x2="12" y2="18" />
+      </svg>
+      Revenue Calculator
+    </a>
+    <a href="#" class="nav-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="10" rx="2" />
+        <path d="M12 3a4 4 0 014 4v4H8V7a4 4 0 014-4z" />
+        <circle cx="12" cy="16" r="1" fill="currentColor" />
+      </svg>
+      AI Product Ideator
+    </a>
+
+    <div class="sidebar-spacer"></div>
+    <button class="btn-signin" onclick="window.location.href='signin.html'">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4" />
+        <polyline points="10 17 15 12 10 7" />
+        <line x1="15" y1="12" x2="3" y2="12" />
+      </svg>
+      Sign in for members
+    </button>
+  </aside>
+
+  <!-- ══════════════════ MAIN COLUMN ══════════════════ -->
+  <div class="main-col">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <span class="topbar-title">Lorem ipsum dolor sit amet, consectetur adipiscing elit,</span>
+      <input class="topbar-search" type="text" placeholder="Search" />
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- Hero -->
+      <div class="hero">
+        <h1>Hi Johne</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt</p>
+        <input class="hero-search" type="text" placeholder="Search for products..." />
+        <div class="popular-row">
+          <span class="popular-label">Popular:</span>
+          <button class="pill">Lorem ipsum</button>
+          <button class="pill">Lorem ipsum</button>
+          <button class="pill">Lorem ipsum</button>
+        </div>
+      </div>
+
+      <!-- Course Table -->
+      <div class="table-section">
+        <table class="table-wrap">
+          <thead>
+            <tr>
+              <th>Course Name</th>
+              <th>Instructor</th>
+              <th>Progress</th>
+              <th>Level</th>
+              <th>Next Assignment</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Row 1 -->
+            <tr>
+              <td class="td-name">Lorem ipsum dolor sit amet, consectetur</td>
+              <td>
+                <div class="td-instructor">
+                  <div class="avatar"></div>
+                  Lorem ipsum
+                </div>
+              </td>
+              <td>
+                <div class="progress-wrap">
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width:80%"></div>
+                  </div>
+                  <span class="progress-pct">80%</span>
+                </div>
+              </td>
+              <td><span class="chip-level">Advance</span></td>
+              <td class="td-date">Apr 1, 2026 11:12pm</td>
+              <td>
+                <button class="action-btn" title="Settings">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                      d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" />
+                  </svg>
+                </button>
+              </td>
+            </tr>
+            <!-- Row 2 -->
+            <tr>
+              <td class="td-name">Lorem ipsum dolor sit amet, consectetur</td>
+              <td>
+                <div class="td-instructor">
+                  <div class="avatar"></div>
+                  Lorem ipsum
+                </div>
+              </td>
+              <td>
+                <div class="progress-wrap">
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width:80%"></div>
+                  </div>
+                  <span class="progress-pct">80%</span>
+                </div>
+              </td>
+              <td><span class="chip-level">Advance</span></td>
+              <td class="td-date">Apr 1, 2026 11:12pm</td>
+              <td>
+                <button class="action-btn" title="Settings">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                      d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" />
+                  </svg>
+                </button>
+              </td>
+            </tr>
+            <!-- Row 3 -->
+            <tr>
+              <td class="td-name">Lorem ipsum dolor sit amet, consectetur</td>
+              <td>
+                <div class="td-instructor">
+                  <div class="avatar"></div>
+                  Lorem ipsum
+                </div>
+              </td>
+              <td>
+                <div class="progress-wrap">
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width:80%"></div>
+                  </div>
+                  <span class="progress-pct">80%</span>
+                </div>
+              </td>
+              <td><span class="chip-level">Advance</span></td>
+              <td class="td-date">Apr 1, 2026 11:12pm</td>
+              <td>
+                <button class="action-btn" title="Settings">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                      d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" />
+                  </svg>
+                </button>
+              </td>
+            </tr>
+            <!-- Row 4 -->
+            <tr>
+              <td class="td-name">Lorem ipsum dolor sit amet, consectetur</td>
+              <td>
+                <div class="td-instructor">
+                  <div class="avatar"></div>
+                  Lorem ipsum
+                </div>
+              </td>
+              <td>
+                <div class="progress-wrap">
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width:80%"></div>
+                  </div>
+                  <span class="progress-pct">80%</span>
+                </div>
+              </td>
+              <td><span class="chip-level">Advance</span></td>
+              <td class="td-date">Apr 1, 2026 11:12pm</td>
+              <td>
+                <button class="action-btn" title="Settings">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                      d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" />
+                  </svg>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ── TRENDING PRODUCTS ─────────────────────────────── -->
+      <h2 class="section-heading">Trending products</h2>
+      <div class="cards-grid">
+
+        <!-- Card 1 -->
+        <div class="pcard">
+          <div class="pcard-cover" style="background:#111;">
+            <div class="pcard-badge">1</div>
+            <div class="pcard-actions">
+              <button class="pcard-icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+                </svg></button>
+              <button class="pcard-icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></button>
+            </div>
+            <div class="cover-inner">
+              <div style="font-size:7px;letter-spacing:2px;color:#888;margin-bottom:4px;text-transform:uppercase;">
+                E-MAIL COURSE</div>
+              <div class="cover-title" style="color:#fff;font-size:13px;">THE 6-DAY<br>YOUTUBE<br>ACCELERATOR</div>
+              <div style="margin-top:8px;">
+                <svg width="20" height="28" viewBox="0 0 40 56" fill="none">
+                  <ellipse cx="20" cy="8" rx="8" ry="8" fill="#eee" />
+                  <path d="M10 16 Q6 28 4 44 L36 44 Q34 28 30 16 Q26 12 20 12 Q14 12 10 16Z" fill="#ddd" />
+                  <circle cx="20" cy="36" r="6" fill="#d42020" />
+                  <polygon points="18,33 18,39 24,36" fill="white" />
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-name">The 6-Day YouTube Accelerator</div>
+            <div class="pcard-footer">
+              <button class="btn-open" onclick="window.location.href='product.html'">Open</button>
+              <button class="btn-dl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="pcard">
+          <div class="pcard-cover" style="background:linear-gradient(135deg,#7a3a00,#c05a00);">
+            <div class="pcard-badge">2</div>
+            <div class="pcard-actions">
+              <button class="pcard-icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+                </svg></button>
+              <button class="pcard-icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></button>
+            </div>
+            <div class="cover-inner">
+              <div class="cover-title" style="color:#fff;font-size:12px;">INTERVIEW<br>SUCCESS<br>BLUEPRINT</div>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-name">The 6-Day YouTube Accelerator</div>
+            <div class="pcard-footer">
+              <button class="btn-open" onclick="window.location.href='product.html'">Open</button>
+              <button class="btn-dl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="pcard">
+          <div class="pcard-cover" style="background:linear-gradient(135deg,#005a3a,#007a50);">
+            <div class="pcard-badge">3</div>
+            <div class="pcard-actions">
+              <button class="pcard-icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+                </svg></button>
+              <button class="pcard-icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></button>
+            </div>
+            <div class="cover-inner">
+              <div class="cover-title" style="color:#fff;font-size:11px;">MULTI-BUCKET<br>SAVINGS<br>SYSTEM</div>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-name">The 6-Day YouTube Accelerator</div>
+            <div class="pcard-footer">
+              <button class="btn-open" onclick="window.location.href='product.html'">Open</button>
+              <button class="btn-dl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="pcard">
+          <div class="pcard-cover" style="background:linear-gradient(135deg,#003399,#0055cc);">
+            <div class="pcard-badge">4</div>
+            <div class="pcard-actions">
+              <button class="pcard-icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+                </svg></button>
+              <button class="pcard-icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></button>
+            </div>
+            <div class="cover-inner">
+              <div class="cover-title" style="color:#fff;font-size:11px;">AD FUNNEL<br>BLUEPRINT<br>STRATEGIES</div>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-name">The 6-Day YouTube Accelerator</div>
+            <div class="pcard-footer">
+              <button class="btn-open" onclick="window.location.href='product.html'">Open</button>
+              <button class="btn-dl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="pcard">
+          <div class="pcard-cover" style="background:linear-gradient(135deg,#cc4400,#ff6600);">
+            <div class="pcard-badge">5</div>
+            <div class="pcard-actions">
+              <button class="pcard-icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+                </svg></button>
+              <button class="pcard-icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></button>
+            </div>
+            <div class="cover-inner">
+              <div class="cover-title" style="color:#fff;font-size:12px;">KEEP THEM<br>COMING BACK</div>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-name">The 6-Day YouTube Accelerator</div>
+            <div class="pcard-footer">
+              <button class="btn-open" onclick="window.location.href='product.html'">Open</button>
+              <button class="btn-dl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="pcard">
+          <div class="pcard-cover" style="background:linear-gradient(135deg,#2d0a5e,#5a1a99);">
+            <div class="pcard-badge">6</div>
+            <div class="pcard-actions">
+              <button class="pcard-icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+                </svg></button>
+              <button class="pcard-icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></button>
+            </div>
+            <div class="cover-inner">
+              <div class="cover-title" style="color:#d4a017;font-size:12px;">MASTERY<br>FRAMEWORK</div>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-name">The 6-Day YouTube Accelerator</div>
+            <div class="pcard-footer">
+              <button class="btn-open" onclick="window.location.href='product.html'">Open</button>
+              <button class="btn-dl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /trending grid -->
+
+      <!-- ── OUR PICKS ───────────────────────────────────────────── -->
+      <h2 class="section-heading">Our Picks</h2>
+      <div class="cards-grid">
+
+        <!-- Card 1 -->
+        <div class="pcard">
+          <div class="pcard-cover" style="background:linear-gradient(160deg,#8a0000,#cc1a00);">
+            <div class="pcard-badge">1</div>
+            <div class="pcard-actions">
+              <button class="pcard-icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+                </svg></button>
+              <button class="pcard-icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></button>
+            </div>
+            <div class="cover-inner">
+              <div class="cover-title" style="color:#fff;font-size:13px;">THE PERFECT<br>PROCESS</div>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-name">The 6-Day YouTube Accelerator</div>
+            <div class="pcard-footer">
+              <button class="btn-open" onclick="window.location.href='product.html'">Open</button>
+              <button class="btn-dl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="pcard">
+          <div class="pcard-cover" style="background:linear-gradient(135deg,#d0ece8,#a8d8d2);">
+            <div class="pcard-badge">2</div>
+            <div class="pcard-actions">
+              <button class="pcard-icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+                </svg></button>
+              <button class="pcard-icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></button>
+            </div>
+            <div class="cover-inner">
+              <div style="font-size:8px;color:#444;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;">The
+                Little Book of</div>
+              <div class="cover-title" style="color:#1a5a50;font-size:14px;">BEYOND<br>ANXIETY</div>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-name">The 6-Day YouTube Accelerator</div>
+            <div class="pcard-footer">
+              <button class="btn-open" onclick="window.location.href='product.html'">Open</button>
+              <button class="btn-dl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="pcard">
+          <div class="pcard-cover" style="background:linear-gradient(135deg,#0d3320,#1a5c38);">
+            <div class="pcard-badge">3</div>
+            <div class="pcard-actions">
+              <button class="pcard-icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+                </svg></button>
+              <button class="pcard-icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></button>
+            </div>
+            <div class="cover-inner">
+              <div class="cover-title" style="color:#7dff9a;font-size:10px;">HOW TO BE<br>NICHE &<br>STAND OUT</div>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-name">The 6-Day YouTube Accelerator</div>
+            <div class="pcard-footer">
+              <button class="btn-open" onclick="window.location.href='product.html'">Open</button>
+              <button class="btn-dl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="pcard">
+          <div class="pcard-cover" style="background:linear-gradient(135deg,#1a0a6e,#3a22cc,#cc2200);">
+            <div class="pcard-badge">4</div>
+            <div class="pcard-actions">
+              <button class="pcard-icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+                </svg></button>
+              <button class="pcard-icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></button>
+            </div>
+            <div class="cover-inner">
+              <div class="cover-title" style="color:#fff;font-size:10px;">GOOGLE<br>PERFORMANCE<br>MAX</div>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-name">The 6-Day YouTube Accelerator</div>
+            <div class="pcard-footer">
+              <button class="btn-open" onclick="window.location.href='product.html'">Open</button>
+              <button class="btn-dl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="pcard">
+          <div class="pcard-cover" style="background:linear-gradient(135deg,#0d0d0d,#1a1a2e);">
+            <div class="pcard-badge">5</div>
+            <div class="pcard-actions">
+              <button class="pcard-icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+                </svg></button>
+              <button class="pcard-icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></button>
+            </div>
+            <div class="cover-inner">
+              <div class="cover-title" style="color:#fff;font-size:11px;">BUSINESS PLAN<br>PLAYBOOK</div>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-name">The 6-Day YouTube Accelerator</div>
+            <div class="pcard-footer">
+              <button class="btn-open" onclick="window.location.href='product.html'">Open</button>
+              <button class="btn-dl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="pcard">
+          <div class="pcard-cover" style="background:linear-gradient(135deg,#0a3a0a,#1a6622,#7acc00);">
+            <div class="pcard-badge">6</div>
+            <div class="pcard-actions">
+              <button class="pcard-icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+                </svg></button>
+              <button class="pcard-icon-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></button>
+            </div>
+            <div class="cover-inner">
+              <div class="cover-title" style="color:#fff;font-size:10px;">PRODUCTIVITY<br>WITH ADHD</div>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-name">The 6-Day YouTube Accelerator</div>
+            <div class="pcard-footer">
+              <button class="btn-open" onclick="window.location.href='product.html'">Open</button>
+              <button class="btn-dl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /our picks grid -->
+
+      <!-- Load More -->
+      <div class="load-more-wrap">
+        <button class="btn-load-more">
+          Load More
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main-col -->
+
+</body>
+
+</html>

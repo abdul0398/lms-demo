@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account - Entrepedia</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    /* ── LEFT PANEL ── */
+    .left {
+      width: 50%;
+      position: relative;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .logo {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 1.5px;
+    }
+
+    .logo-box {
+      width: 26px;
+      height: 26px;
+      background: #fff;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-box svg { display: block; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 3px;
+      width: 100%;
+      height: 100%;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .card-title {
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.15;
+      letter-spacing: 0.3px;
+    }
+
+    .card-sub {
+      font-size: 7.5px;
+      line-height: 1.45;
+      margin-top: 5px;
+      opacity: 0.75;
+      color: #ccc;
+    }
+
+    .c1 {
+      background: radial-gradient(ellipse at 40% 60%, #7a0000 0%, #3a0000 55%, #111 100%);
+      justify-content: flex-start;
+      padding-top: 14px;
+    }
+    .c1 .card-title { font-size: 11px; color: #e33; }
+    .c1 .accent { color: #ff5533; }
+    .c1 .card-sub { font-size: 7px; color: #aaa; }
+
+    .c2 {
+      background: linear-gradient(160deg, #3d3020 0%, #1a1a1a 60%, #0d0d0d 100%);
+      padding: 0;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .silhouette {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #5a4a30 0%, #2a2010 40%, #111 100%);
+    }
+
+    .c3 {
+      background: linear-gradient(135deg, #1a4a5a 0%, #2a6a7a 40%, #1a3a4a 100%);
+      justify-content: flex-start;
+      padding-top: 10px;
+    }
+    .c3 .card-title { font-size: 8px; color: rgba(255,255,255,0.85); }
+
+    .c4 {
+      background: linear-gradient(160deg, #111 0%, #1a1a1a 100%);
+      justify-content: center;
+    }
+    .c4 .card-title { font-size: 14px; color: #d4a017; }
+    .c4 .white { color: #fff; }
+    .c4 .card-sub { font-size: 7.5px; }
+
+    .c5 {
+      background: #0a0a0a;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .c5 .card-title { font-size: 14px; color: #fff; }
+    .c5 .gold { color: #d4a017; }
+    .c5 .card-sub { text-align: center; }
+
+    .c6 {
+      background: linear-gradient(135deg, #003399 0%, #0055cc 60%, #0044aa 100%);
+      justify-content: flex-start;
+      padding-top: 14px;
+    }
+    .c6 .card-title { font-size: 16px; color: #fff; line-height: 1.1; }
+    .c6 .card-sub { color: rgba(255,255,255,0.8); }
+
+    .c7 {
+      background: radial-gradient(ellipse at 50% 50%, #1a0000 0%, #0d0d0d 100%);
+      justify-content: flex-end;
+    }
+    .c7-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -60%);
+      width: 44px;
+      height: 44px;
+      background: #c41e0e;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .c7 .card-sub { font-size: 7px; }
+
+    .c8 {
+      background: #080808;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .c8 .card-title { font-size: 17px; color: #fff; }
+    .c8 .orange { color: #e05500; }
+    .c8 .card-sub { text-align: center; }
+
+    .c9 {
+      background: linear-gradient(135deg, #1a0533 0%, #330a66 60%, #200544 100%);
+      justify-content: flex-start;
+      padding-top: 12px;
+    }
+    .c9 .card-title { font-size: 15px; color: #fff; }
+    .c9 .orange { color: #ff5500; }
+    .c9 .card-sub { font-size: 7px; }
+
+    .bottom-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 50px 22px 24px;
+      background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.55) 60%, transparent 100%);
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .bottom-overlay h2 {
+      color: #fff;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 7px;
+    }
+
+    .bottom-overlay p {
+      color: rgba(255,255,255,0.85);
+      font-size: 13px;
+      line-height: 1.55;
+      max-width: 310px;
+    }
+
+    /* ── RIGHT PANEL ── */
+    .right {
+      width: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 48px;
+      background: #fff;
+    }
+
+    .form-wrap {
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .form-wrap h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #111;
+      margin-bottom: 7px;
+      letter-spacing: -0.3px;
+    }
+
+    .form-wrap .subtitle {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 26px;
+    }
+
+    .field { margin-bottom: 20px; }
+
+    .field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: #222;
+      margin-bottom: 6px;
+    }
+
+    input[type="email"] {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid #d4d4d4;
+      border-radius: 6px;
+      font-size: 14px;
+      color: #222;
+      outline: none;
+      transition: border-color 0.18s;
+      background: #fff;
+    }
+    input[type="email"]:focus { border-color: #aaa; }
+    input::placeholder { color: #b0b0b0; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      background: #d42020;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.2px;
+      transition: background 0.18s;
+      margin-bottom: 20px;
+    }
+    .btn-primary:hover { background: #bb1818; }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e0e0e0;
+    }
+    .divider span {
+      font-size: 13px;
+      color: #999;
+      white-space: nowrap;
+    }
+
+    .btn-google {
+      width: 100%;
+      padding: 11px;
+      background: #fff;
+      color: #222;
+      border: 1.5px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.18s;
+      margin-bottom: 20px;
+    }
+    .btn-google:hover { background: #f7f7f7; }
+
+    .signin-line {
+      text-align: center;
+      font-size: 14px;
+      color: #555;
+    }
+    .signin-line a {
+      color: #111;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── LEFT PANEL ── -->
+  <div class="left">
+
+    <div class="logo">
+      <div class="logo-box">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <rect x="1" y="1" width="6" height="6" rx="1" fill="#111"/>
+          <rect x="9" y="1" width="6" height="6" rx="1" fill="#111"/>
+          <rect x="1" y="9" width="6" height="6" rx="1" fill="#111"/>
+          <rect x="9" y="9" width="6" height="6" rx="1" fill="#111"/>
+        </svg>
+      </div>
+      ENTREPEDIA
+    </div>
+
+    <div class="grid">
+
+      <!-- Row 1 -->
+      <div class="card c1">
+        <div class="card-title">CONTENT<br>MARKETING<br><span class="accent">ON STEROIDS</span></div>
+        <div class="card-sub">Use AI-powered content workflows to create<br>high-impact marketing in a fraction of the time.</div>
+      </div>
+
+      <div class="card c2">
+        <div class="silhouette">
+          <svg width="70" height="120" viewBox="0 0 70 140" fill="none">
+            <ellipse cx="35" cy="18" rx="14" ry="17" fill="#2a2010"/>
+            <path d="M20 36 Q15 50 13 80 L57 80 Q55 50 50 36 Q43 30 35 30 Q27 30 20 36Z" fill="#1a1008"/>
+            <rect x="8" y="38" width="12" height="42" rx="5" fill="#1a1008"/>
+            <rect x="50" y="38" width="12" height="42" rx="5" fill="#1a1008"/>
+            <rect x="21" y="80" width="11" height="44" rx="5" fill="#111"/>
+            <rect x="38" y="80" width="11" height="44" rx="5" fill="#111"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card c3">
+        <div class="card-title">balance through<br>mindful living...</div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="card c4">
+        <div class="card-title">AI-READY<br>CHANGE<br><span class="white">MANAGEMENT</span></div>
+        <div class="card-sub">Lead change with confidence by making<br>your team AI-ready and adaptable.</div>
+      </div>
+
+      <div class="card c5">
+        <div class="card-title">DEAL-<br><span class="gold">BREAKING</span><br>CASE STUDIES<br>CREATION</div>
+        <div class="card-sub">Turn client success into compelling content<br>that attracts and converts prospects</div>
+      </div>
+
+      <div class="card c6">
+        <div class="card-title">AD FUNNEL<br>BLUEPRINT<br>STRATEGIES</div>
+        <div class="card-sub">Attract, engage, and convert your ideal<br>customers effortlessly</div>
+      </div>
+
+      <!-- Row 3 -->
+      <div class="card c7">
+        <div class="c7-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+          </svg>
+        </div>
+        <div class="card-sub">Use AI-powered content workflows to create<br>high-impact marketing in a fraction of the time</div>
+      </div>
+
+      <div class="card c8">
+        <div class="card-title">AGENCY<br>GROWTH<br><span class="orange">BLUEPRINT</span></div>
+        <div class="card-sub">Step-by-step frameworks to scale<br>your agency with proven strategies</div>
+      </div>
+
+      <div class="card c9">
+        <div class="card-title">BUY BACK<br><span class="orange">YOUR TIME</span></div>
+        <div class="card-sub">Reclaim your schedule and grow your<br>business with smart systems</div>
+      </div>
+
+    </div>
+
+    <div class="bottom-overlay">
+      <h2>Premium digital products<br>at your fingertips</h2>
+      <p>Discover, learn, and build with expert knowledge<br>from successful entrepreneurs</p>
+    </div>
+
+  </div>
+
+  <!-- ── RIGHT PANEL ── -->
+  <div class="right">
+    <div class="form-wrap">
+
+      <h1>Create an account</h1>
+      <p class="subtitle">Enter your email to receive a verification link</p>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+      </div>
+
+      <button class="btn-primary" onclick="window.location.href='dashboard.html'">Send Verification Link</button>
+
+      <div class="divider"><span>Or continue with</span></div>
+
+      <button class="btn-google">Sign in with Google</button>
+
+      <p class="signin-line">Already have an account? <a href="signin.html">Sign in</a></p>
+
+    </div>
+  </div>
+
+</body>
+</html>

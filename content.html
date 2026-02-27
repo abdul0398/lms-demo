@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content — Entrepedia</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ─── SIDEBAR ───────────────────────────────────────────────── */
+    .sidebar {
+      width: 170px;
+      min-width: 170px;
+      background: #111;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 18px 14px 16px;
+    }
+    .logo-box {
+      width: 28px;
+      height: 28px;
+      background: #fff;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-text { font-size: 12px; font-weight: 800; color: #fff; letter-spacing: 0.5px; }
+
+    .nav-section-label {
+      font-size: 9px;
+      font-weight: 600;
+      color: #666;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 14px 14px 5px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      color: #ccc;
+      cursor: pointer;
+      border-radius: 6px;
+      margin: 1px 6px;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-item:hover { background: #1e1e1e; color: #fff; }
+    .nav-item.active { background: #2a2a2a; color: #fff; }
+    .nav-item svg { flex-shrink: 0; }
+    .sidebar-spacer { flex: 1; min-height: 16px; }
+    .btn-signin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin: 12px 10px 16px;
+      padding: 10px 14px;
+      background: #22c55e;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-signin:hover { background: #16a34a; }
+
+    /* ─── MAIN COLUMN ───────────────────────────────────────────── */
+    .main-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: 100vh;
+    }
+
+    /* ─── TOP BAR ───────────────────────────────────────────────── */
+    .topbar {
+      height: 48px;
+      min-height: 48px;
+      background: #d42020;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      flex-shrink: 0;
+    }
+    .topbar-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 60%;
+    }
+    .topbar-search {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 6px;
+      color: #fff;
+      font-size: 13px;
+      padding: 6px 12px;
+      width: 200px;
+      outline: none;
+      font-family: inherit;
+    }
+    .topbar-search::placeholder { color: rgba(255,255,255,0.7); }
+
+    /* ─── SCROLLABLE CONTENT ────────────────────────────────────── */
+    .page-content {
+      flex: 1;
+      overflow-y: auto;
+      background: #f5f5f5;
+    }
+
+    /* Centered max-width container */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 32px 24px 48px;
+    }
+
+    /* ─── HEADER SECTION ────────────────────────────────────────── */
+    .page-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #111;
+      margin-bottom: 6px;
+    }
+    .page-desc {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    /* Stats row */
+    .stats-row {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e0e0e0;
+      margin-bottom: 24px;
+    }
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .stat-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #777;
+    }
+    .stat-label { font-size: 10px; color: #999; display: block; line-height: 1.2; }
+    .stat-value { font-size: 13px; font-weight: 700; color: #222; display: block; }
+
+    /* ─── TWO-COLUMN LAYOUT ─────────────────────────────────────── */
+    .two-col {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    /* Cover image card */
+    .cover-card {
+      flex: 1;
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      border-radius: 10px;
+      overflow: hidden;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+      text-align: center;
+      gap: 4px;
+    }
+    .cover-label {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      color: #aaa;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .cover-title-text {
+      font-size: 26px;
+      font-weight: 900;
+      color: #111;
+      line-height: 1.1;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .cover-play {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #d42020;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(212,32,32,0.35);
+      margin-top: 6px;
+    }
+
+    /* Right info panel */
+    .info-panel {
+      width: 230px;
+      flex-shrink: 0;
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      border-radius: 10px;
+      padding: 18px 16px;
+    }
+    .panel-heading {
+      font-size: 13px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 10px;
+    }
+    .mini-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 12px;
+      color: #555;
+      margin-bottom: 14px;
+    }
+    .panel-divider {
+      height: 1px;
+      background: #f0f0f0;
+      margin: 12px 0;
+    }
+    .panel-sub {
+      font-size: 13px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 10px;
+    }
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .checklist li {
+      font-size: 12px;
+      color: #444;
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+      line-height: 1.4;
+    }
+    .checklist li::before {
+      content: '✓';
+      color: #22c55e;
+      font-weight: 700;
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-top: 0px;
+    }
+    .details-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      font-size: 12px;
+    }
+    .details-row span:first-child { color: #999; }
+    .details-row span:last-child { color: #222; font-weight: 600; }
+
+    /* ─── EMAIL SECTION ─────────────────────────────────────────── */
+    .email-card {
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      border-radius: 10px;
+      padding: 28px 28px 24px;
+      margin-bottom: 0;
+    }
+
+    .badge-red {
+      font-size: 11px;
+      color: #d42020;
+      font-style: italic;
+      letter-spacing: 0.3px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .email-num {
+      font-size: 28px;
+      font-weight: 900;
+      color: #111;
+      letter-spacing: 0.5px;
+      padding-bottom: 6px;
+      border-bottom: 3px solid #d42020;
+      display: inline-block;
+      margin-bottom: 24px;
+    }
+
+    .email-field {
+      margin-bottom: 6px;
+    }
+    .email-field-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #222;
+    }
+    .email-field-value {
+      font-size: 13px;
+      color: #444;
+      margin-left: 4px;
+    }
+
+    .body-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #222;
+      margin: 16px 0 10px;
+    }
+
+    .email-body {
+      font-size: 13px;
+      line-height: 1.75;
+      color: #444;
+    }
+    .email-body p + p { margin-top: 12px; }
+
+    /* Email spillout — text on gray background outside card */
+    .email-spillout {
+      padding: 20px 28px 28px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #444;
+      margin-bottom: 24px;
+    }
+    .email-spillout p + p { margin-top: 12px; }
+    .discover-list {
+      list-style: none;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .discover-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 13px;
+      color: #444;
+      line-height: 1.5;
+    }
+    .discover-list li::before {
+      content: '✓';
+      color: #22c55e;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ SIDEBAR ══════════════ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-box">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <rect x="1" y="1" width="6" height="6" rx="1" fill="#111"/>
+        <rect x="9" y="1" width="6" height="6" rx="1" fill="#111"/>
+        <rect x="1" y="9" width="6" height="6" rx="1" fill="#111"/>
+        <rect x="9" y="9" width="6" height="6" rx="1" fill="#111"/>
+      </svg>
+    </div>
+    <span class="logo-text">ENTREPEDIA</span>
+  </div>
+
+  <div class="nav-section-label">Master Library</div>
+  <a href="dashboard.html" class="nav-item active">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Home
+  </a>
+  <a href="#" class="nav-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    Preview Samples
+  </a>
+  <a href="#" class="nav-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    New Additions
+  </a>
+  <a href="#" class="nav-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="6"/><path d="M12 18a6 6 0 100-12 6 6 0 000 12z"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+    Request Product
+  </a>
+
+  <div class="nav-section-label">Your Toolkit</div>
+  <a href="#" class="nav-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+    Master Library Guide
+  </a>
+  <a href="#" class="nav-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+    Business Master Plan
+  </a>
+  <a href="#" class="nav-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+    Visuals Guide
+  </a>
+  <a href="#" class="nav-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    Platforms Guide
+  </a>
+  <a href="#" class="nav-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+    Product Visuals
+  </a>
+  <a href="#" class="nav-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    Notion Feedback Hub
+  </a>
+
+  <div class="nav-section-label">Tools</div>
+  <a href="#" class="nav-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/></svg>
+    Revenue Calculator
+  </a>
+  <a href="#" class="nav-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M12 3a4 4 0 014 4v4H8V7a4 4 0 014-4z"/><circle cx="12" cy="16" r="1" fill="currentColor"/></svg>
+    AI Product Ideator
+  </a>
+
+  <div class="sidebar-spacer"></div>
+  <button class="btn-signin" onclick="window.location.href='signin.html'">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+    Sign in for members
+  </button>
+</aside>
+
+<!-- ══════════════ MAIN COLUMN ══════════════ -->
+<div class="main-col">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <span class="topbar-title">Lorem ipsum dolor sit amet, consectetur adipiscing elit,</span>
+    <input class="topbar-search" type="text" placeholder="Search" />
+  </div>
+
+  <!-- SCROLLABLE CONTENT -->
+  <div class="page-content">
+    <div class="container">
+
+      <!-- ── HEADER ───────────────────────────────────────────── -->
+      <h1 class="page-title">The 6-Day YouTube Accelerator</h1>
+      <p class="page-desc">Email course designed to help you provide expert guidance on YouTube ads while upselling your services.</p>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+          </div>
+          <div><span class="stat-label">Pages</span><span class="stat-value">26</span></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+          </div>
+          <div><span class="stat-label">Words</span><span class="stat-value">2,699</span></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+          </div>
+          <div><span class="stat-label">Size</span><span class="stat-value">3.0 MB</span></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+          </div>
+          <div><span class="stat-label">File Type</span><span class="stat-value">ZIP</span></div>
+        </div>
+      </div>
+
+      <!-- ── TWO-COLUMN: COVER + INFO PANEL ───────────────────── -->
+      <div class="two-col">
+
+        <!-- Cover card -->
+        <div class="cover-card">
+          <span class="cover-label">E-Mail Course</span>
+          <div class="cover-title-text">THE 6-DAY<br>YOUTUBE<br>ACCELERATOR</div>
+
+          <!-- Rocket SVG -->
+          <svg width="72" height="90" viewBox="0 0 72 90" fill="none" style="margin-bottom:12px;">
+            <ellipse cx="36" cy="82" rx="14" ry="5" fill="#e0e0e0"/>
+            <path d="M36 4C36 4 18 22 18 52h36C54 22 36 4 36 4z" fill="#333"/>
+            <rect x="26" y="52" width="20" height="18" rx="2" fill="#222"/>
+            <ellipse cx="36" cy="34" rx="10" ry="10" fill="#d42020"/>
+            <path d="M18 52c-9 0-13 8-10 16l10-16z" fill="#666"/>
+            <path d="M54 52c9 0 13 8 10 16L54 52z" fill="#666"/>
+            <path d="M28 70c0 7 4 14 8 14s8-7 8-14H28z" fill="#d42020"/>
+            <path d="M32 74c0 4 2 8 4 8s4-4 4-8H32z" fill="#ff6b35" opacity="0.85"/>
+          </svg>
+
+          <!-- Play button -->
+          <div class="cover-play">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+        </div>
+
+        <!-- Right info panel -->
+        <div class="info-panel">
+          <div class="panel-heading">This product contains</div>
+          <div class="mini-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+            Mini-Course
+          </div>
+
+          <div class="panel-divider"></div>
+          <div class="panel-sub">You are free to</div>
+          <ul class="checklist">
+            <li>Use the strategies in your business</li>
+            <li>Share it with your team or clients</li>
+            <li>Give it away or sell it</li>
+            <li>Brand it as your own</li>
+            <li>Adjust and edit anything</li>
+            <li>Repurpose into other formats</li>
+            <li>Add them to your community</li>
+            <li>Claim yourself as author</li>
+          </ul>
+
+          <div class="panel-divider"></div>
+          <div class="panel-sub">Details</div>
+          <div class="details-row"><span>File type</span><span>ZIP</span></div>
+          <div class="details-row"><span>File size</span><span>3 MB</span></div>
+          <div class="details-row"><span>Date added</span><span>March&nbsp; 31, 2025</span></div>
+        </div>
+
+      </div><!-- /two-col -->
+
+      <!-- ── EMAIL N.0 CARD ────────────────────────────────────── -->
+      <div class="email-card">
+        <span class="badge-red">Mini-Course</span>
+        <div class="email-num">EMAIL N.0</div>
+
+        <div class="email-field">
+          <span class="email-field-label">Subject:</span>
+          <span class="email-field-value">🎯 Master YouTube Ads. Turn 2.7 Billion Viewers Into Your Customers</span>
+        </div>
+
+        <span class="body-label">Body text:</span>
+
+        <div class="email-body">
+          <p>Hi [First Name],</p>
+
+          <p>Ready to tap into YouTube's massive audience of 2.7 billion active users?</p>
+
+          <p>Over the next 6 days, I'll show you exactly how to transform YouTube from a video platform into your most powerful marketing channel.</p>
+
+          <p>Here's the thing:</p>
+
+          <p>Most businesses struggle with YouTube ads because they're doing it wrong.</p>
+
+          <p>They waste money on poorly targeted campaigns, create ads that viewers skip instantly, and wonder why their ROI is disappointing.</p>
+        </div>
+      </div>
+
+      <!-- ── EMAIL BODY SPILLOUT (gray background, no card) ────── -->
+      <div class="email-spillout">
+        <p>It doesn't have to be that way.</p>
+
+        <p>In this email series, you'll discover:</p>
+
+        <ul class="discover-list">
+          <li>Why YouTube ads are different from other advertising platforms</li>
+          <li>How to create ads that viewers can't help but watch</li>
+          <li>Secret targeting strategies that slash your ad spend</li>
+          <li>Data-driven optimization techniques that boost conversions</li>
+        </ul>
+
+        <p style="margin-top:16px;">Every email includes real examples, step-by-step frameworks, and actionable strategies you can implement immediately — even if you've never run a YouTube ad before.</p>
+
+        <p>Best regards,<br>Elena Nguyen<br><em style="color:#999;">YouTube Ads Strategist</em></p>
+
+        <p>P.S. — If you want to fast-track your results, reply "ACCELERATE" and I'll send you details on working directly with my team.</p>
+      </div>
+
+      <!-- ── EMAIL N.1 CARD ────────────────────────────────────── -->
+      <div class="email-card">
+        <span class="badge-red">Mini-Course</span>
+        <div class="email-num">EMAIL N.1</div>
+
+        <div class="email-field">
+          <span class="email-field-label">Subject:</span>
+          <span class="email-field-value">Day 1: The YouTube Ad Structure That Stops the Skip</span>
+        </div>
+
+        <span class="body-label">Body text:</span>
+
+        <div class="email-body">
+          <p>Hi [First Name],</p>
+
+          <p>Welcome to Day 1 of the 6-Day YouTube Accelerator.</p>
+
+          <p>Today we're covering the single most important thing you can control in any YouTube ad: the first 5 seconds.</p>
+
+          <p>Before a viewer can skip your ad, you have one job — make them not want to. The way you do that isn't with flashy graphics or a loud jingle. It's with a hook so specific and so relevant to your target audience that skipping feels like a mistake.</p>
+
+          <p>Here's the 3-part hook formula the top YouTube advertisers use:</p>
+
+          <p><strong>1. The Pattern Interrupt</strong> — Open with something unexpected. A bold statement, a surprising question, or an unusual visual that forces the brain to pay attention.<br>
+          <strong>2. The Relevance Signal</strong> — Within the first 2 seconds, make it crystal clear who this ad is for. "If you run a service business and you're tired of chasing leads..." — that's a relevance signal.<br>
+          <strong>3. The Promise</strong> — Give them a reason to keep watching. What will they learn, gain, or avoid by watching the next 60 seconds?</p>
+        </div>
+      </div>
+
+    </div><!-- /container -->
+  </div><!-- /page-content -->
+</div><!-- /main-col -->
+
+</body>
+</html>
